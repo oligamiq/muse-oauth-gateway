@@ -6,7 +6,7 @@ GitHub OAuthを使い、許可した1ユーザーの `/mcp/sh` へのリクエ�
 
 ## セットアップ
 
-[Muse Installer](https://github.com/oligamiq/muse-installer) のセットアップからFunnelを選ぶと、同梱版の設定とデプロイを行えます。
+[Muse Bridge](https://github.com/oligamiq/muse-bridge) のセットアップからFunnelを選ぶと、同梱版の設定とデプロイを行えます。
 単独で構築するときは Node.js 24 で `npm ci`、`npx wrangler login` を実行し、
 `npx wrangler kv namespace create OAUTH_KV` で得たIDと固有のWorker名を `wrangler.json` に設定します。
 GitHub OAuth AppのHomepageはWorkerのHTTPS origin、callbackはその `/callback` です。
@@ -14,7 +14,7 @@ GitHub OAuth AppのHomepageはWorkerのHTTPS origin、callbackはその `/callba
 
 - `ALLOWED_GITHUB_LOGIN`（許可するGitHubユーザー名）、`GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`
 - `COOKIE_ENCRYPTION_KEY`（ランダムな32バイトを16進化）
-- `SH_MCP_UPSTREAM_API_KEY`（インストーラーと同じ、別のランダムな32バイトを16進化）
+- `SH_MCP_UPSTREAM_API_KEY`（Muse Bridgeの上流キーと同じ値。ランダムな32バイトを16進化）
 - `SH_MCP_RESOURCE`（Workerの完全な `https://…/mcp/sh`）、`SH_MCP_UPSTREAM_URL`（Funnelの `https://…ts.net/mcp`）
 
 クライアントはOAuth resourceに `SH_MCP_RESOURCE` を指定してください。上流キーをクライアントに渡さないでください。
